@@ -38,7 +38,7 @@ src/
   content.config.ts          文章集合定义（frontmatter 字段）
   content/posts/             文章 markdown 放这里
   lib/posts.ts               取文章、排序、日期格式、文章 URL
-  layouts/Document.astro     <head> + 顶栏 + 栏框 + 页脚
+  layouts/Document.astro     <head> + 顶栏 + 居中单栏 + 页脚
   components/ThemeToggle.astro  顶栏右侧的明暗切换
   components/PostList.astro     首页列表的一行
   pages/index.astro          首页，按日期倒序列出文章
@@ -46,7 +46,7 @@ src/
   styles/global.css          样式入口，按顺序 @import 下面各层
   styles/reset.css           字体声明与最小重置
   styles/tokens.css          调色板、字体、所有随视口变化的尺寸
-  styles/frame.css           顶栏、栏框、页脚
+  styles/frame.css           顶栏、居中单栏、页脚
   styles/index-list.css      首页列表
   styles/post-prose.css      文章页与正文排版
   styles/short-viewport.css  矮视口（横屏手机）只重写变量

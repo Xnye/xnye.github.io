@@ -39,12 +39,11 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Column flex so the frame stretches to the viewport and the footer lands
-     at its bottom even on a page with a single post. */
+  text-rendering: optimizeLegibility;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -57,8 +56,9 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--rule);
-  outline-offset: 2px;
+  outline: 1.5px solid var(--muted);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 a {

@@ -1,9 +1,6 @@
 ---
 /**
- * The document shell: head, header bar, the one column, footer.
- *
- * The page body is passed as `<slot />` and is expected to be the column's
- * content — the rails belong to `.frame`, so a page never re-declares them.
+ * The document shell: head, header bar, centered column, footer.
  */
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
@@ -29,16 +26,16 @@ const year = new Date().getFullYear();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
 
-    <!-- Chinese webfont, sliced by unicode-range: only the slices covering
-         characters on the page get fetched. -->
+    <!-- Chinese webfont with full weight contrast (400/500/700), sliced by
+         unicode-range so only glyphs used on the page are fetched. -->
     <link rel="preconnect" href="https://fonts.loli.net" />
     <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400&display=swap"
+      href="https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"
     />
 
     <!-- Runs before first paint so a dark-mode reader never sees a light
@@ -59,20 +56,20 @@ const year = new Date().getFullYear();
   </head>
 
   <body>
-    <!-- One column, three bands: bar, content, footer. Each band is a `.frame`
-         of the same width, so all of them share the same two vertical rules. -->
-    <header class="frame site-header">
-      <a class="site-brand" href="/">{SITE}</a>
-      <ThemeToggle />
-    </header>
+    <div class="shell">
+      <header class="site-header">
+        <a class="site-brand" href="/">{SITE}</a>
+        <ThemeToggle />
+      </header>
 
-    <main class="frame">
-      <slot />
-    </main>
+      <main class="site-main">
+        <slot />
+      </main>
 
-    <footer class="frame site-footer">
-      <p data-type="hud" data-tone="faint">© {year} {SITE}</p>
-    </footer>
+      <footer class="site-footer">
+        <p data-type="mono" data-tone="faint">© {year} {SITE}</p>
+      </footer>
+    </div>
 
     <script is:inline>
       (function () {

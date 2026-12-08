@@ -1,93 +1,79 @@
-/* One centred column holds the whole page: the bar, the content and the footer
-   are three bands of the same width, stacked, lined up on the same two
-   vertical rules. On a screen wider than the column the page background shows
-   on both sides, so the frame reads as a sheet rather than as a full-bleed
-   layout.
+/* Centered single-column shell using horizontal rules only. */
 
-   Because every band is also `.frame`, each band-specific rule has to restate
-   whatever it does not want from the shared one — in particular `flex: none`,
-   since `.frame`'s `flex: 1` resolves to `flex-basis: 0%` and would otherwise
-   collapse a band's height to nothing. */
-
-.frame {
+.shell {
   width: 100%;
-  max-width: var(--frame);
+  max-width: var(--measure);
   margin-inline: auto;
-  border-inline: 1px solid var(--rule);
-  background: var(--bg);
+  padding-inline: var(--gutter);
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-/* Bar: a band of the same column, so its bottom rule runs edge to edge inside
-   the rails and the brand sits on the column's own inset — no second gutter.
-   `flex: none` keeps the bar at exactly `--nav-h` instead of letting it grow. */
 .site-header {
   display: flex;
-  flex-direction: row;
   flex: none;
-  align-items: stretch;
+  align-items: center;
   justify-content: space-between;
   height: var(--nav-h);
   border-bottom: 1px solid var(--rule);
-  background: var(--bg);
 }
 
 .site-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-inline: var(--gutter);
+  gap: 0.55rem;
+  min-height: var(--theme-btn-size);
+  padding-right: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
+  color: var(--ink-strong);
   white-space: nowrap;
+  transition: opacity 150ms ease;
 }
 
-/* A 7px solid square as the logotype mark; square, like every other corner. */
+.site-brand:hover {
+  opacity: 0.72;
+}
+
+/* Crisp 6px rounded-square logotype mark matching the favicon. */
 .site-brand::before {
   content: '';
-  width: 7px;
-  height: 7px;
-  background: var(--ink);
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--ink-strong);
 }
 
-/* Theme switch: the right-hand cell of the bar, separated from the brand by a
-   rule of its own. It is the last thing in the column, so its right edge lands
-   on the column's right rail — no gutter, no second border.
-
-   `border` is zeroed explicitly: a bare `<button>` inherits `2px outset
-   ButtonBorder` from the UA stylesheet, which paints two off-palette greys
-   (#545454 and #ababab) into a bar that is otherwise exactly two colours. */
+/* Flat rounded theme control flush-aligned on the right while keeping touch target
+   alignment via negative right margin. */
 .theme-switch {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--theme-cell-w);
-  height: 100%;
+  width: var(--theme-btn-size);
+  height: var(--theme-btn-size);
+  margin-right: -0.45rem;
   border: 0;
-  border-left: 1px solid var(--rule);
-  background: none;
+  border-radius: 6px;
+  background: transparent;
   color: var(--muted);
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .theme-switch:hover {
-  background: var(--invert-bg);
-  color: var(--invert-fg);
+  background: var(--bg-subtle);
+  color: var(--ink-strong);
 }
 
 .theme-switch svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
-/* The bar shows what the current theme *is*: a sun while the page is light, a
-   moon while it is dark. Both icons are in the DOM and CSS picks one, so the
-   control can never disagree with the page. */
 .icon-sun {
   display: block;
 }
@@ -104,18 +90,16 @@ html[data-theme='dark'] .icon-moon {
   display: block;
 }
 
-/* Content band. `flex: 1` lets it absorb the leftover height, so the column
-   always reaches the footer and the footer sits on the bottom of a short
-   page. */
-main {
+.site-main {
   flex: 1;
 }
 
-/* Footer: the third band, closed with a rule above and below so the sheet reads
-   as sealed rather than as content that fades out. */
 .site-footer {
   flex: none;
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  padding: var(--footer-pad-block) var(--gutter);
+  padding-block: var(--footer-pad-block);
+}
+
+.site-footer p {
+  font-size: 0.75rem;
 }

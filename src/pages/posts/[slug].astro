@@ -21,12 +21,12 @@ const { Content } = await render(post);
 
 <Document title={`${post.data.title} — 0x000B10G`} description={post.data.summary}>
   <article class="post">
-    <a class="post__back" href="/" data-type="mono">
+    <a class="post__back" href="/">
       <svg
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        stroke-width="2"
+        stroke-width="1.75"
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
@@ -37,7 +37,9 @@ const { Content } = await render(post);
       返回
     </a>
     <header class="post__head">
-      <p class="post__date" data-type="mono">{formatDate(post.data.date)}</p>
+      <time class="post__date" datetime={post.data.date.toISOString()} data-type="mono">
+        {formatDate(post.data.date)}
+      </time>
       <h1 class="post__title">{post.data.title}</h1>
     </header>
     <div class="prose">
